@@ -1,8 +1,8 @@
-# nlp-06-nlp-pipeline
+# nlp-06-nlp-pipeline-custom
 
 [![Python 3.14](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](pyproject.toml)
-[![CI](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/ci-python-zensical.yml/badge.svg)](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/ci-python-zensical.yml)
-[![Documentation](https://img.shields.io/badge/docs-site-blue?logo=github)](https://denisecase.github.io/nlp-06-nlp-pipeline/)
+[![CI](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom/actions/workflows/ci-python-zensical.yml/badge.svg)](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom/actions/workflows/ci-python-zensical.yml)
+[![Documentation](https://img.shields.io/badge/docs-site-blue?logo=github)](https://ajerineg-coder.github.io/nlp-06-nlp-pipeline-custom/)
 
 [![uv managed](https://img.shields.io/badge/uv-managed-DE5FE9)](https://docs.astral.sh/uv/)
 [![ty type checked](https://img.shields.io/badge/ty-type_checked-2F80ED)](https://docs.astral.sh/ty/)
@@ -28,16 +28,11 @@ engineer NLP features,
 visualize patterns,
 and persist the results.
 
-### Planned Customization
+### Custom Application
 
-I would like to apply this pipeline to financial fraud research
-and explore how NLP could support fraud detection.
+As a financial fraud analyst, I wanted to explore how NLP could help identify recurring themes in elder fraud research, particularly barriers families face when attempting to intervene.
 
-- Analyze research related to financial scams and fraud prevention.
-- Identify recurring terminology associated with fraud risks.
-- Examine whether removing common words improves or limits
-  the interpretation of the text.
-- Use visualizations to communicate findings that could be useful from a financial fraud analyst's perspective.
+I reduced the frequency chart from 20 to 12 tokens and applied the pipeline to a different academic paper focused on elder fraud.
 
 The project extends the EVTL approach
 from earlier modules by adding an explicit
@@ -58,8 +53,7 @@ The project is configured in
 
 ## Data
 
-The example retrieves an academic paper's abstract page
-from [arXiv](https://arxiv.org/abs/2602.20021).
+The custom pipeline retrieves an [elder fraud research abstract](https://arxiv.org/abs/2611.24899) from arXiv. The original baseline used [Agents of Chaos](https://arxiv.org/abs/2602.20021).
 
 The source document contains:
 
@@ -189,11 +183,18 @@ These artifacts provide evidence of successful
 data acquisition, validation, transformation,
 analysis, and persistence.
 
-### Example Visualizations
+### Custom Results
 
-![Top Tokens](docs/images/case_top_tokens.png)
+The elder fraud abstract contained 220 words, 159 cleaned tokens,
+and 115 unique tokens, resulting in a type-token ratio of 0.7233.
+Despite being longer than the original abstract, it contained fewer
+unique tokens, suggesting more repetition in its vocabulary.
 
-![Word Cloud](docs/images/case_wordcloud.png)
+### Custom Visualizations
+
+![Top Tokens](docs/images/fraud_top_tokens.png)
+
+![Word Cloud](docs/images/fraud_wordcloud.png)
 
 ## Verification
 
@@ -205,7 +206,7 @@ uv run python -m pytest
 
 ## Project Documentation
 
-The [hosted documentation site](https://denisecase.github.io/nlp-06-nlp-pipeline/)
+The [hosted documentation site](https://ajerineg-coder.github.io/nlp-06-nlp-pipeline-custom/)
 is published using Zensical and GitHub Pages.
 
 The documentation site is used to present the project report,
@@ -223,8 +224,8 @@ to check project files and publish the docs.
 
 GitHub Actions include:
 
-- [CI: Python and Documentation Checks](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/ci-python-zensical.yml)
-- [CD: Documentation Deployment](https://github.com/denisecase/nlp-06-nlp-pipeline/actions/workflows/deploy-zensical.yml)
+- [CI: Python and Documentation Checks](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom/actions/workflows/ci-python-zensical.yml)
+- [CD: Documentation Deployment](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom/actions/workflows/deploy-zensical.yml)
 
 ## Developer Reference
 
@@ -309,7 +310,7 @@ testing, documentation, and code quality.
 
 ## Links
 
-- [Hosted Documentation](https://denisecase.github.io/nlp-06-nlp-pipeline/)
+- [Hosted Documentation](https://ajerineg-coder.github.io/nlp-06-nlp-pipeline-custom/)
 - [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
 - [Citation](CITATION.cff)
 - [License](LICENSE)

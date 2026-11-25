@@ -1,129 +1,101 @@
-# Web Mining and Applied NLP Project Report
+# Exploring Elder Fraud Through NLP
 
-Web Mining and Applied NLP | Project 06 | Example Report
+**Author:** Addie Gemmell
+
+**Date:** November 2026
+
+Web Mining and Applied NLP | Project 06
 
 ## Overview
 
-This project introduces a complete
-natural language processing pipeline
-for analyzing text extracted from web documents.
+As a financial fraud analyst, I wanted to build on my previous project by exploring recurring vocabulary in elder fraud research. Specifically, I wanted to better understand how NLP could help identify themes associated with family intervention barriers.
 
-The objective is to acquire HTML,
-validate document structure,
-extract and clean text,
-engineer NLP features,
-analyze vocabulary patterns,
-and persist the results.
+## Data Sources
 
-The project extends the earlier EVTL architecture
-by introducing an explicit Analyze stage.
+- [Original paper: Agents of Chaos](https://arxiv.org/abs/2602.20021)
+- [Custom paper: I Don't Think It's a Scam](https://arxiv.org/abs/2611.24899)
 
-The resulting architecture is
-Extract, Validate, Transform, Analyze, Load (EVTAL).
+Both sources are publicly available academic abstracts from arXiv.
 
-## Tools and Methods
+## Methods
 
-The project uses:
+The project follows the EVTAL pipeline:
 
-- Python for pipeline orchestration and processing.
-- Requests for retrieving HTML documents.
-- BeautifulSoup for parsing and extracting HTML content.
-- spaCy for tokenization and linguistic text processing.
-- Pandas for structured data transformation.
-- Token counts and type-token ratios for describing vocabulary.
-- Matplotlib for token frequency visualizations.
-- WordCloud for visual exploration of vocabulary.
-- CSV for persistent output.
-- Logging for execution records.
-- Ruff, ty, and pytest for code verification.
-- Zensical and GitHub Pages for published documentation.
+- Extract: Retrieve the original HTML using Requests.
+- Validate: Confirm the required HTML elements exist.
+- Transform: Extract metadata and clean text using BeautifulSoup and spaCy.
+- Analyze: Calculate token frequencies and vocabulary diversity using Python, Matplotlib, and WordCloud.
+- Load: Save structured results to a CSV file using Pandas.
 
-The example retrieves an academic paper's
-abstract page from arXiv.
+## Technical Experiment
 
-The pipeline implements five stages:
+I modified the Analyze stage to display the top 12 tokens instead of the original 20.
 
-- **Extract** - retrieve HTML and preserve the raw document.
-- **Validate** - verify the expected HTML structure.
-- **Transform** - extract metadata, clean text, and engineer NLP features.
-- **Analyze** - compute token frequencies and create visualizations.
-- **Load** - save the processed dataset to a CSV file.
+### Prediction
 
-The Transform stage uses spaCy
-with the `en_core_web_sm` English language model.
+I expected the chart to become less crowded without affecting the underlying token counts or vocabulary diversity.
 
-The example calculates token counts,
-unique token counts, type-token ratios,
-and other derived text features.
+### Results
 
-The Analyze stage produces a token frequency chart
-and a word cloud.
+The modified pipeline successfully displayed 12 tokens instead of 20. The cleaned token count remained 130, with 118 unique tokens and a type-token ratio of 0.9077.
 
-## Verification
+This demonstrated that visualization settings can change how results are communicated without changing the underlying data.
 
-A successful execution displays:
+[Technical modification commit](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom/commit/eb4a52d)
 
-    Pipeline executed successfully!
+## Custom Application
 
-The pipeline records execution details in a project log.
+I changed the source URL to a paper examining barriers families face when attempting to intervene in elder fraud situations.
 
-The following artifacts are created:
+I retained the modified visualization settings and applied the same NLP techniques to the new abstract.
 
-- `data/raw/case_raw.html` - original HTML document.
-- `data/processed/case_processed.csv` - processed NLP dataset.
-- `data/processed/case_top_tokens.png` - token frequency chart.
-- `data/processed/case_wordcloud.png` - word cloud visualization.
+## Results
 
-These results demonstrate that the pipeline can
-acquire, validate, transform, analyze,
-and persist web text data.
+| Metric | Original Abstract | Elder Fraud Abstract |
+| --- | ---: | ---: |
+| Abstract word count | 177 | 220 |
+| Cleaned tokens | 130 | 159 |
+| Unique tokens | 118 | 115 |
+| Type-token ratio | 0.9077 | 0.7233 |
+| Authors | 38 | 7 |
 
-Automated tests provide additional verification
-of the pipeline's expected behavior.
+### Token Frequency
+
+![Elder fraud token frequencies](images/fraud_top_tokens.png)
+
+The frequency chart provides a structured view of recurring terminology within the abstract.
+
+### Word Cloud
+
+![Elder fraud word cloud](images/fraud_wordcloud.png)
+
+The word cloud provides a more exploratory view of the vocabulary.
 
 ## Interpretation
 
-Natural language processing requires
-more than extracting text from documents.
+I found it interesting that the elder fraud abstract was longer but contained fewer unique tokens than the original abstract. Its lower type-token ratio suggests greater repetition in vocabulary.
 
-Text must be represented in ways
-that support meaningful analysis.
+From a fraud analyst's perspective, identifying recurring terminology could help organize larger collections of fraud research and identify topics worth investigating further.
 
-Token frequencies describe recurring vocabulary,
-while unique token counts and type-token ratios
-provide measures of vocabulary diversity.
+## Limitations and Next Steps
 
-Visualizations help reveal dominant terms
-and suggest questions for further investigation.
+This analysis only examines one fraud-related abstract. Word frequency does not necessarily capture context, intent, or the severity of fraud risks.
 
-Preprocessing decisions affect these results.
-Removing punctuation, normalizing text,
-and filtering stopwords may reduce noise,
-but can also remove meaningful linguistic information.
+In the future, I would like to analyze multiple fraud-related documents and explore bigrams to better understand how terms are used together.
 
-These techniques remain relevant
-for inspectable NLP workflows,
-even as modern language models provide
-additional approaches to language understanding.
+## Reproduce the Analysis
 
-## Documentation Index
+From the project root, run:
 
-- **Home** - this landing page
-- [**Project Instructions**](project-instructions.md)
-- [**Glossary**](glossary.md)
-- [**NLP Evolution**](nlp-evolution.md)
+    uv sync
+    uv run python -m nlp.pipeline_web_html
+    uv run python -m pytest
 
 ## Project Links
 
-- [GitHub Repository](https://github.com/denisecase/nlp-06-nlp-pipeline)
-- [Example Pipeline](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/pipeline_web_html.py)
-- [Example Configuration](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/config.py)
-- [Transform Stage](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/stage03_transform.py)
-- [Analyze Stage](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/stage04_analyze.py)
-
-## Project Resources
-
+- [GitHub Repository](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom)
+- [Custom Application Commit](https://github.com/ajerineg-coder/nlp-06-nlp-pipeline-custom/commit/a22aec0)
+- [Original Example Repository](https://github.com/denisecase/nlp-06-nlp-pipeline)
 - [Project Instructions](project-instructions.md)
+- [Glossary](glossary.md)
 - [NLP Evolution](nlp-evolution.md)
-- [Professional Python Guide](https://denisecase.github.io/pro-analytics-02/)
-- [Professional Python Project Explainer](https://pup-pack.github.io/professional-python-project-explainer/)
